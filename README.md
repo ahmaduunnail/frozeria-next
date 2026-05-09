@@ -24,7 +24,7 @@ A full-stack assessment management application built with modern web technologie
 1. Clone the repository
 2. Install dependencies:
    ```bash
-   npm install
+   bun install
    ```
 
 3. Set up your environment variables (create `.env.local`):
@@ -37,27 +37,27 @@ A full-stack assessment management application built with modern web technologie
 
 4. Seed the database:
    ```bash
-   npm run seed
+   bun run seed
    ```
 
 ### Development
 
 Start the development server:
 ```bash
-npm run dev
+bun run dev
 ```
 
 The application will be available at `http://localhost:3000`
 
 ## Available Scripts
 
-- `npm run dev` - Start the development server
-- `npm run build` - Build the application for production
-- `npm start` - Start the production server
-- `npm run lint` - Run ESLint
-- `npm run format` - Format code with Prettier
-- `npm run typecheck` - Type check with TypeScript
-- `npm run seed` - Seed the database with initial data
+- `bun run dev` - Start the development server
+- `bun run build` - Build the application for production
+- `bun start` - Start the production server
+- `bun run lint` - Run ESLint
+- `bun run format` - Format code with Prettier
+- `bun run typecheck` - Type check with TypeScript
+- `bun run seed` - Seed the database with initial data
 
 ## Project Structure
 

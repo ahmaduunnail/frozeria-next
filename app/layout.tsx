@@ -1,15 +1,30 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata } from "next"
+import type { Viewport } from "next"
+import { GeistSans } from "geist/font/sans"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { Navbar } from "@/app/_components/Navbar"
+import { ThemeProvider } from "@/app/_components/ThemeProvider"
+import { TRPCProvider } from "@/app/_lib/trpc"
+import { cn } from "@/app/_lib/utils"
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
+export const metadata: Metadata = {
+  title: {
+    default: "Frozeria Stok",
+    template: "%s | Frozeria Stok",
+  },
+  description: "Sistem stok opname untuk toko frozen food Frozeria.",
+  openGraph: {
+    title: "Frozeria Stok",
+    description: "Sistem stok opname untuk toko frozen food Frozeria.",
+    type: "website",
+    locale: "id_ID",
+  },
+}
 
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
+export const viewport: Viewport = {
+  themeColor: "#fafafa",
+}
 
 export default function RootLayout({
   children,
@@ -18,12 +33,19 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="id"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={cn("font-sans antialiased", GeistSans.variable)}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="min-h-screen bg-background text-foreground">
+        <ThemeProvider>
+          <TRPCProvider>
+            <div className="min-h-screen">
+              <Navbar />
+              {children}
+            </div>
+          </TRPCProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

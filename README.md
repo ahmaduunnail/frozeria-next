@@ -2,6 +2,12 @@
 
 A full-stack assessment management application built with modern web technologies.
 
+## DEMO
+
+https://drive.google.com/file/d/16H-an7FPun1S8M2wxclCbctrJq8mMUrN/view?usp=sharing
+
+
+
 ## Tech Stack
 
 - **Frontend**: Next.js 16, React 19, TypeScript
